@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <title>一加社区_玩机技巧|刷机资源|ColorOS动态</title>
+    <meta name="description" content="一加社区沉淀海量一加手机玩机教程与系统优化方案，实时跟进氢OS与ColorOS更新动态，聚合刷机资源深度评测与官方活动信息，连接百万加油真实分享，助你快速掌握设备潜力，即刻加入解锁一手资讯与专属福利，畅享极客纯粹交流氛围。">
+    <meta name="keywords" content="一加社区,一加玩机,一加刷机,氢OS,ColorOS,一加手机,一加资讯">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ============ 全局变量与基础样式 ============ */
+        :root {
+            --primary: #FF4D00;
+            --primary-light: #FF7A35;
+            --secondary: #00D4AA;
+            --bg: #0D1117;
+            --bg-gradient: linear-gradient(135deg, #0D1117 0%, #1A1117 50%, #101B2C 100%);
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text: #F0F6FC;
+            --subtext: #8B949E;
+            --radius-pill: 70px;
+            --radius-soft: 24px;
+            --radius-btn: 999px;
+            --shadow-hover: 0 12px 40px rgba(255, 77, 0, 0.15);
+            --transition: all 0.35s ease;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            font-size: 16px;
+            overflow-x: hidden;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+        body.loaded {
+            opacity: 1;
+        }
+        img {
+            max-width: 100%;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* 滚动进度条 */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            z-index: 9999;
+            transition: width 0.1s linear;
+        }
+        /* ============ 固定导航栏 ============ */
+        .site-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            background: rgba(13, 17, 23, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            display: block;
+        }
+        .logo-text {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--text);
+            white-space: nowrap;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+        .nav-menu a {
+            color: var(--subtext);
+            font-size: 15px;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--primary-light);
+        }
+        .nav-menu a::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transform: translateX(-50%);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        /* ============ Banner ============ */
+        .hero {
+            position: relative;
+            height: 65vh;
+            min-height: 600px;
+            background: var(--bg-gradient);
+            display: flex;
+            align-items: center;
+            padding: 80px 0 40px;
+            overflow: hidden;
+        }
+        #particles {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .hero-glow {
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 77, 0, 0.22) 0%, transparent 70%);
+            top: -120px;
+            right: -60px;
+            animation: breath 5s ease-in-out infinite;
+        }
+        .hero-glow2 {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 212, 170, 0.15) 0%, transparent 70%);
+            bottom: -80px;
+            left: 10%;
+            animation: breath 7s ease-in-out infinite;
+        }
+        @keyframes breath {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.9;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.6;
+            }
+        }
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            width: 100%;
+        }
+        .hero-left {
+            flex: 1;
+            max-width: 560px;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 999px;
+            padding: 6px 16px;
+            font-size: 14px;
+            color: #fff;
+            margin-bottom: 20px;
+            backdrop-filter: blur(4px);
+        }
+        .hero-badge i {
+            font-size: 12px;
+        }
+        .hero-left h1 {
+            font-size: 44px;
+            line-height: 1.3;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+        .hero-left h1 span {
+            color: var(--primary-light);
+        }
+        .hero-subtitle {
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 4px;
+        }
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+            margin-bottom: 28px;
+        }
+        .hero-tags span {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 13px;
+            transition: var(--transition);
+        }
+        .hero-tags span:hover {
+            background: rgba(255, 77, 0, 0.2);
+            border-color: rgba(255, 77, 0, 0.4);
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-primary,
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: var(--radius-btn);
+            font-size: 15px;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(255, 77, 0, 0.3);
+        }
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(255, 77, 0, 0.4);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        /* 右侧窗口 */
+        .hero-right {
+            flex: 0 0 460px;
+            max-width: 100%;
+        }
+        .monitor-window {
+            background: rgba(13, 17, 23, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+        .monitor-header {
+            display: flex;
+            gap: 8px;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .monitor-header i {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: block;
+        }
+        .monitor-header i:nth-child(1) {
+            background: #FF5F57;
+        }
+        .monitor-header i:nth-child(2) {
+            background: #FEBC2E;
+        }
+        .monitor-header i:nth-child(3) {
+            background: #28C840;
+        }
+        .monitor-body {
+            display: flex;
+            gap: 14px;
+            padding: 18px;
+            align-items: center;
+        }
+        .monitor-sidebar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding-right: 14px;
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .monitor-sidebar svg {
+            width: 36px;
+            height: 36px;
+        }
+        .monitor-sidebar span {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .monitor-gauge {
+            flex: 1;
+            text-align: center;
+        }
+        .monitor-gauge .gauge-value {
+            font-size: 20px;
+            font-weight: 700;
+            fill: #fff;
+        }
+        .monitor-stats {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .monitor-stats .stat-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 10px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.75);
+        }
+        .monitor-stats .stat-row strong {
+            color: var(--secondary);
+            font-weight: 700;
+        }
+        /* ============ 通用 Section 样式 ============ */
+        .section {
+            padding: 80px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 34px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--subtext);
+            font-size: 15px;
+            margin-bottom: 48px;
+        }
+        .title-line {
+            width: 48px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+            margin: 12px auto 48px;
+        }
+        /* ============ 核心优势 ============ */
+        .advantage {
+            position: relative;
+            background: var(--bg-gradient);
+        }
+        .adv-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .adv-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-pill);
+            padding: 36px 30px;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            transition: var(--transition);
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .adv-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 77, 0, 0.4);
+            box-shadow: var(--shadow-hover);
+            background: rgba(255, 255, 255, 0.07);
+        }
+        .adv-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            font-size: 26px;
+            color: #fff;
+        }
+        .adv-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        .adv-card p {
+            font-size: 14px;
+            color: var(--subtext);
+            line-height: 1.7;
+        }
+        /* ============ 精选视频 ============ */
+        .section-video {
+            background: var(--bg);
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .video-card {
+            border-radius: var(--radius-soft);
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            overflow: hidden;
+            transition: var(--transition);
+            backdrop-filter: blur(8px);
+            display: flex;
+            flex-direction: column;
+        }
+        .video-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 77, 0, 0.35);
+            box-shadow: var(--shadow-hover);
+            background: rgba(255, 255, 255, 0.07);
+        }
+        .video-thumbnail {
+            position: relative;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .video-thumbnail .cat-tag {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(6px);
+            border-radius: 999px;
+            padding: 5px 14px;
+            font-size: 12px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .play-btn {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.18);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 18px;
+            transition: var(--transition);
+            backdrop-filter: blur(4px);
+            cursor: pointer;
+        }
+        .play-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: scale(1.06);
+        }
+        .video-duration {
+            position: absolute;
+            right: 14px;
+            bottom: 14px;
+            background: rgba(0, 0, 0, 0.65);
+            border-radius: 8px;
+            padding: 4px 10px;
+            font-size: 12px;
+            color: #fff;
+            font-weight: 600;
+        }
+        .video-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+        .video-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .video-desc {
+            font-size: 14px;
+            color: var(--subtext);
+            line-height: 1.8;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 50px;
+        }
+        .video-meta {
+            display: flex;
+            gap: 14px;
+            font-size: 12px;
+            color: var(--subtext);
+        }
+        .video-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .video-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 2px;
+        }
+        .video-tags .tag-video {
+            background: var(--primary);
+            color: #fff;
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .video-tags .tag {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--subtext);
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-size: 12px;
+        }
+        /* ============ 相关资讯 ============ */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            grid-auto-rows: 1fr;
+        }
+        .news-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-soft);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            min-height: 260px;
+            transition: var(--transition);
+            backdrop-filter: blur(8px);
+        }
+        .news-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 77, 0, 0.35);
+            box-shadow: var(--shadow-hover);
+            background: rgba(255, 255, 255, 0.07);
+        }
+        .news-date {
+            font-size: 13px;
+            color: rgba(255, 77, 0, 0.7);
+            margin-bottom: 12px;
+        }
+        .news-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 50px;
+            margin-bottom: 12px;
+        }
+        .news-summary {
+            font-size: 14px;
+            color: var(--subtext);
+            line-height: 1.8;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex: 1;
+            margin-bottom: 16px;
+        }
+        .news-more {
+            margin-top: auto;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .news-more:hover {
+            color: var(--primary-light);
+        }
+        /* ============ FAQ ============ */
+        .faq-list {
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .faq-item {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-soft);
+            transition: var(--transition);
+            overflow: hidden;
+            backdrop-filter: blur(8px);
+        }
+        .faq-item:hover {
+            border-color: rgba(255, 77, 0, 0.35);
+            transform: translateY(-2px);
+        }
+        .faq-question {
+            padding: 22px 26px;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-light);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            user-select: none;
+        }
+        .faq-question i {
+            width: 22px;
+            text-align: center;
+            font-size: 15px;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+        .faq-question .fa-chevron-down {
+            margin-left: auto;
+            transition: var(--transition);
+            font-size: 13px;
+            color: var(--subtext);
+        }
+        .faq-item.active .faq-question .fa-chevron-down {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.45s ease;
+            padding: 0 26px;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 600px;
+            padding-bottom: 24px;
+        }
+        .faq-answer p {
+            font-size: 15px;
+            color: var(--text);
+            line-height: 1.9;
+            padding: 6px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.06);
+        }
+        .faq-answer p:last-child {
+            border: none;
+        }
+        .faq-answer p strong {
+            color: var(--secondary);
+            margin-right: 4px;
+        }
+        /* ============ 评论留言 ============ */
+        .comment-section {
+            background: var(--bg-gradient);
+        }
+        .comment-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            gap: 32px;
+            align-items: start;
+        }
+        .comment-form-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-soft);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            backdrop-filter: blur(8px);
+        }
+        .comment-form-card input,
+        .comment-form-card textarea {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 12px 16px;
+            color: var(--text);
+            font-size: 15px;
+            outline: none;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        .comment-form-card input:focus,
+        .comment-form-card textarea:focus {
+            border-color: var(--primary);
+            background: rgba(0, 0, 0, 0.35);
+        }
+        .comment-form-card textarea {
+            min-height: 120px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+        .comment-form-card input::placeholder,
+        .comment-form-card textarea::placeholder {
+            color: var(--subtext);
+        }
+        .submit-btn {
+            align-self: flex-start;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+        .submit-btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 77, 0, 0.3);
+        }
+        .comment-list {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-soft);
+            padding: 24px;
+            height: 700px;
+            overflow-y: auto;
+            backdrop-filter: blur(8px);
+        }
+        .comment-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .comment-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .comment-list::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 3px;
+        }
+        .comment-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 16px 18px;
+            margin-bottom: 14px;
+            transition: var(--transition);
+        }
+        .comment-card:hover {
+            border-color: rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .comment-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .comment-user img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .comment-user .nickname {
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+        }
+        .comment-user .time {
+            margin-left: auto;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+        .comment-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            background: rgba(255, 255, 255, 0.07);
+            color: rgba(255, 255, 255, 0.6);
+            border-radius: 999px;
+            padding: 3px 10px;
+            margin-bottom: 8px;
+        }
+        .comment-tag i {
+            font-size: 10px;
+            color: var(--secondary);
+        }
+        .comment-text {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+        .comment-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        .comment-actions span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .comment-actions span:hover {
+            color: var(--secondary);
+        }
+        .comment-loadmore {
+            text-align: center;
+            padding: 16px 0 4px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .comment-loadmore i {
+            animation: bounceDown 1.8s infinite;
+        }
+        @keyframes bounceDown {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(6px);
+            }
+        }
+        /* ============ 页脚 ============ */
+        .site-footer {
+            background: #0A0E14;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 36px 0;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
+        .site-footer .copyright {
+            margin-bottom: 8px;
+        }
+        .site-footer .disclaimer {
+            font-size: 12px;
+            line-height: 1.8;
+            opacity: 0.7;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        /* ============ 响应式 ============ */
+        @media (max-width: 1024px) {
+            .hero-inner {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 30px;
+            }
+            .hero-left {
+                max-width: 100%;
+            }
+            .hero-tags,
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-right {
+                flex: 1;
+                width: 100%;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+            .adv-grid,
+            .video-grid,
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .comment-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .comment-list {
+                height: 600px;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            .hero {
+                min-height: auto;
+                padding-top: 100px;
+                padding-bottom: 50px;
+            }
+            .hero-left h1 {
+                font-size: 30px;
+            }
+            .adv-grid,
+            .video-grid,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .monitor-body {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .monitor-sidebar {
+                flex-direction: row;
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+                padding-right: 0;
+                padding-bottom: 12px;
+                justify-content: center;
+            }
+            .monitor-stats {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+            .monitor-stats .stat-row {
+                flex: 1;
+                min-width: 110px;
+            }
+            .section {
+                padding: 56px 0;
+            }
+            .section-title {
+                font-size: 26px;
+            }
+            .faq-question {
+                padding: 18px 16px;
+                font-size: 15px;
+            }
+            .faq-answer {
+                padding: 0 16px;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero-right {
+                display: none;
+            }
+            .hero-left h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <!-- ============ 固定导航栏 ============ -->
+    <nav class="site-nav" aria-label="主导航">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" aria-label="一加社区首页">
+                <svg class="logo-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="44" height="44" rx="12" fill="#FF4D00"/>
+                    <path d="M18 16C18 14.8954 18.8954 14 20 14H31V19H22V22H30V27H22V34H18V16Z" fill="white"/>
+                </svg>
+                <span class="logo-text">一加社区</span>
+            </a>
+            <div class="nav-menu">
+                <a href="#banner">首页</a>
+                <a href="#section-advantage">核心优势</a>
+                <a href="#section-video">精选视频</a>
+                <a href="#section-news">相关资讯</a>
+                <a href="#section-faq">常见问题</a>
+                <a href="#section-comment">评论留言</a>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <!-- ============ 首屏 Banner ============ -->
+        <section id="banner" class="hero" aria-label="一加社区首屏">
+            <canvas id="particles" aria-hidden="true"></canvas>
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="hero-glow2" aria-hidden="true"></div>
+            <div class="container hero-inner">
+                <div class="hero-left">
+                    <span class="hero-badge"><i class="fa-solid fa-fire"></i> 新版社区正式上线</span>
+                    <h1>发现一加最新动态<br><span>与百万加油</span>同频交流</h1>
+                    <p class="hero-subtitle">汇聚一加产品资讯、系统更新、玩机教程与深度评测</p>
+                    <p class="hero-subtitle">一站式互动平台，连接每位极客玩家</p>
+                    <div class="hero-tags">
+                        <span>#ColorOS</span>
+                        <span>#氢OS</span>
+                        <span>#刷机</span>
+                        <span>#数码极客</span>
+                        <span>#新品测评</span>
+                    </div>
+                    <div class="hero-buttons">
+                        <a href="#section-comment" class="btn-primary"><i class="fa-solid fa-arrow-right-to-bracket"></i> 立即加入社区</a>
+                        <a href="#section-news" class="btn-secondary"><i class="fa-regular fa-compass"></i> 浏览热门内容</a>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <div class="monitor-window" role="img" aria-label="一加社区实时数据窗口">
+                        <div class="monitor-header">
+                            <i></i><i></i><i></i>
+                        </div>
+                        <div class="monitor-body">
+                            <div class="monitor-sidebar">
+                                <svg viewBox="0 0 48 48" fill="none" style="width:36px;height:36px;">
+                                    <rect x="2" y="2" width="44" height="44" rx="12" fill="#FF4D00"/>
+                                    <path d="M18 16C18 14.8954 18.8954 14 20 14H31V19H22V22H30V27H22V34H18V16Z" fill="white"/>
+                                </svg>
+                                <span>一加社区</span>
+                            </div>
+                            <div class="monitor-gauge">
+                                <svg viewBox="0 0 100 100" style="width:100px;height:100px;">
+                                    <circle cx="50" cy="50" r="40" stroke="rgba(255,255,255,0.1)" stroke-width="10" fill="none"/>
+                                    <circle cx="50" cy="50" r="40" stroke="#FF4D00" stroke-width="10" fill="none"
+                                        stroke-dasharray="251.2" stroke-dashoffset="37.68" stroke-linecap="round"
+                                        transform="rotate(-90 50 50)"/>
+                                    <text x="50" y="54" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">85%</text>
+                                </svg>
+                                <div style="color:rgba(255,255,255,0.5);font-size:12px;margin-top:6px;">社区活跃度</div>
+                            </div>
+                            <div class="monitor-stats">
+                                <div class="stat-row"><span>今日帖子</span><strong>1,286</strong></div>
+                                <div class="stat-row"><span>今日新会员</span><strong>328</strong></div>
+                                <div class="stat-row"><span>在线加友</span><strong>4,560</strong></div>
+                                <div class="stat-row"><span>今日热搜</span><strong>#Ace 5</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ============ 核心优势 ============ -->
+        <section id="section-advantage" class="section advantage" aria-label="一加社区核心优势">
+            <div class="container">
+                <h2 class="section-title">六大核心优势</h2>
+                <p class="section-subtitle">为每一位加油伙伴打造的极致社区体验</p>
+                <div class="adv-grid">
+                    <article class="adv-card">
+                        <div class="adv-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <h3>极速资讯推送</h3>
+                        <p>一加手机、系统更新、新品发布等信息全网最快同步，不再错过任何重要动态。</p>
+                    </article>
+                    <article class="adv-card">
+                        <div class="adv-icon"><i class="fa-solid fa-book-open"></i></div>
+                        <h3>玩机教程宝库</h3>
+                        <p>从入门到进阶的系统教程、相机调参、电池优化方案，手把手教你玩转一加设备。</p>
+                    </article>
+                    <article class="adv-card">
+                        <div class="adv-icon"><i class="fa-solid fa-database"></i></div>
+                        <h3>刷机资源中心</h3>
+                        <p>稳定版、测试版固件与 Magisk 模块汇总，让极客用户安全便捷地探索系统潜力。</p>
+                    </article>
+                    <article class="adv-card">
+                        <div class="adv-icon"><i class="fa-solid fa-comments"></i></div>
+                        <h3>社区互动问答</h3>
+                        <p>官方团队与资深用户在线答疑，任何疑难杂症都能在社区找到靠谱解决方案。</p>
+                    </article>
+                    <article class="adv-card">
+                        <div class="adv-icon"><i class="fa-solid fa-gift"></i></div>
+                        <h3>专属福利活动</h3>
+                        <p>积分商城兑换官方配件，新品内测资格、线下见面会名额优先发放给活跃用户。</p>
+                    </article>
+                    <article class="adv-card">
+                        <div class="adv-icon"><i class="fa-solid fa-microscope"></i></div>
+                        <h3>深度经验评测</h3>
+                        <p>真实用户的长文体验、性能数据实测与拍照样张分享，提供比官方更接地气的视角。</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <!-- ============ 精选视频 ============ -->
+        <section id="section-video" class="section section-video" aria-label="精选视频">
+            <div class="container">
+                <h2 class="section-title">精选 <span style="color:var(--primary-light);">热门视频</span></h2>
+                <p class="section-subtitle">视频评测 · 上手体验 · 玩法技巧</p>
+                <div class="video-grid">
+                    <article class="video-card">
+                        <div class="video-thumbnail" style="background:linear-gradient(135deg,#1F2A44,#3D1A2E);">
+                            <span class="cat-tag"><i class="fa-solid fa-microchip"></i> 评测</span>
+                            <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                            <span class="video-duration">12:48</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">一加13T首发上手：轻薄性能怪兽实测</h3>
+                            <p class="video-desc">全新骁龙旗舰平台搭配冰川电池，实际游戏帧率与温度控制表现究竟如何。</p>
+                            <div class="video-meta">
+                                <span><i class="fa-solid fa-eye"></i> 32.6万</span>
+                                <span><i class="fa-solid fa-thumbs-up"></i> 8200</span>
+                            </div>
+                            <div class="video-tags">
+                                <span class="tag-video">一加13T</span>
+                                <span class="tag">性能测试</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="video-card">
+                        <div class="video-thumbnail" style="background:linear-gradient(135deg,#2A1B3D,#141B33);">
+                            <span class="cat-tag"><i class="fa-solid fa-mobile-screen"></i> 系统</span>
+                            <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                            <span class="video-duration">08:36</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">氢OS vs ColorOS：老加油怎么选？</h3>
+                            <p class="video-desc">动画流畅度、预装应用、广告数量与更新速度全面对比，两代系统一次讲透。</p>
+                            <div class="video-meta">
+                                <span><i class="fa-solid fa-eye"></i> 18.2万</span>
+                                <span><i class="fa-solid fa-thumbs-up"></i> 4400</span>
+                            </div>
+                            <div class="video-tags">
+                                <span class="tag-video">ColorOS</span>
+                                <span class="tag">氢OS</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="video-card">
+                        <div class="video-thumbnail" style="background:linear-gradient(135deg,#0F2E3D,#1A1B3A);">
+                            <span class="cat-tag"><i class="fa-solid fa-box-open"></i> 开箱</span>
+                            <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                            <span class="video-duration">06:27</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">一加Ace 3V 开箱：中端机皇质感越级</h3>
+                            <p class="video-desc">直屏设计、玻璃后盖与细节做工逐一品鉴，看看性价比到底有多能打。</p>
+                            <div class="video-meta">
+                                <span><i class="fa-solid fa-eye"></i> 21.4万</span>
+                                <span><i class="fa-solid fa-thumbs-up"></i> 5900</span>
+                            </div>
+                            <div class="video-tags">
+                                <span class="tag-video">Ace 3V</span>
+                                <span class="tag">开箱</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="video-card">
+                        <div class="video-thumbnail" style="background:linear-gradient(135deg,#1D1A33,#33203A);">
+                            <span class="cat-tag"><i class="fa-solid fa-camera"></i> 摄影</span>
+                            <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                            <span class="video-duration">14:05</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">一加手机专业模式摄影全技巧</h3>
+                            <p class="video-desc">从曝光补偿到 RAW 格式调色，用一加哈苏系统拍出电影感街拍大片。</p>
+                            <div class="video-meta">
+                                <span><i class="fa-solid fa-eye"></i> 9.8万</span>
+                                <span><i class="fa-solid fa-thumbs-up"></i> 3100</span>
+                            </div>
+                            <div class="video-tags">
+                                <span class="tag-video">哈苏影像</span>
+                                <span class="tag">摄影技巧</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="video-card">
+                        <div class="video-thumbnail" style="background:linear-gradient(135deg,#231B2E,#151B2A);">
+                            <span class="cat-tag"><i class="fa-solid fa-headphones"></i> 音频</span>
+                            <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                            <span class="video-duration">05:53</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">一加Buds Pro 2 降噪深度测评</h3>
+                            <p class="video-desc">地铁通勤、办公室等场景降噪效果对比，音质与佩戴舒适度真实体验。</p>
+                            <div class="video-meta">
+                                <span><i class="fa-solid fa-eye"></i> 6.3万</span>
+                                <span><i class="fa-solid fa-thumbs-up"></i> 1500</span>
+                            </div>
+                            <div class="video-tags">
+                                <span class="tag-video">Buds Pro 2</span>
+                                <span class="tag">降噪</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="video-card">
+                        <div class="video-thumbnail" style="background:linear-gradient(135deg,#1B2A2E,#1A2233);">
+                            <span class="cat-tag"><i class="fa-solid fa-screwdriver-wrench"></i> 售后</span>
+                            <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                            <span class="video-duration">09:42</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">一加官方售后换电池全记录</h3>
+                            <p class="video-desc">提前预约、到店检测、更换电池到防水测试的完整流程分享，给准备维修的你参考。</p>
+                            <div class="video-meta">
+                                <span><i class="fa-solid fa-eye"></i> 4.7万</span>
+                                <span><i class="fa-solid fa-thumbs-up"></i> 980</span>
+                            </div>
+                            <div class="video-tags">
+                                <span class="tag-video">售后服务</span>
+                                <span class="tag">换电池</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <!-- ============ 相关资讯 ============ -->
+        <section id="section-news" class="section section-news" aria-label="相关资讯">
+            <div class="container">
+                <h2 class="section-title">相关资讯</h2>
+                <p class="section-subtitle">一加社区与行业最新动态</p>
+                <div class="title-line"></div>
+                <div class="news-grid">
+                    <article class="news-card">
+                        <div class="news-date">2026-04-28</div>
+                        <h3 class="news-title">一加13T发布会确认 4月24日与哈苏影像技术沟通会连开</h3>
+                        <p class="news-summary">一加官方今日宣布，数字系列新机一加13T将于下月正式发布，届时有望同步展示新一代哈苏影像方案。</p>
+                        <a href="#" class="news-more">查看详情 →</a>
+                    </article>
+                    <article class="news-card">
+                        <div class="news-date">2026-04-25</div>
+                        <h3 class="news-title">一加Ace 3V获推ColorOS 15.1正式版更新</h3>
+                        <p class="news-summary">本次更新新增出行助手、增强计算中枢，同时优化了游戏稳帧与夜拍降噪表现，体验明显提升。</p>
+                        <a href="#" class="news-more">查看详情 →</a>
+                    </article>
+                    <article class="news-card">
+                        <div class="news-date">2026-04-18</div>
+                        <h3 class="news-title">一加与宁德时代联合打造冰川电池 主打轻薄长续航</h3>
+                        <p class="news-summary">双方宣布联合研发新一代硅碳负极电池，预计可在大幅缩减体积的前提下，使电量突破 7000mAh。</p>
+                        <a href="#" class="news-more">查看详情 →</a>
+                    </article>
+                    <article class="news-card">
+                        <div class="news-date">2026-04-10</div>
+                        <h3 class="news-title">一加折叠屏新机已进入试产阶段 预计下半年登场</h3>
+                        <p class="news-summary">供应链消息透露，一加首款折叠屏将采用超薄水折痕方案，并配备潜望长焦镜头，定位全能旗舰。</p>
+                        <a href="#" class="news-more">查看详情 →</a>
+                    </article>
+                    <article class="news-card">
+                        <div class="news-date">2026-03-28</div>
+                        <h3 class="news-title">一加社区五周年庆典福利上线 积分商城限时五折</h3>
+                        <p class="news-summary">为庆祝社区创建五周年，官方上线专属铭牌、限定徽章与多款周边秒杀活动，老用户另享额外积分回馈。</p>
+                        <a href="#" class="news-more">查看详情 →</a>
+                    </article>
+                    <article class="news-card">
+                        <div class="news-date">2026-03-15</div>
+                        <h3 class="news-title">一加13T相机模组曝光 采用索尼全新一英寸大底传感器</h3>
+                        <p class="news-summary">知名爆料人数码闲聊站晒出疑似一加13T保护壳照片，圆形相机 Deco 内包含三摄方案，主摄底超大。</p>
+                        <a href="#" class="news-more">查看详情 →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <!-- ============ 常见问题 FAQ ============ -->
+        <section id="section-faq" class="section section-faq" aria-label="常见问题">
+            <div class="container">
+                <h2 class="section-title">常见问题</h2>
+                <p class="section-subtitle">关于一加社区与一加手机的实用解答</p>
+                <div class="faq-list">
+                    <div class="faq-item active">
+                        <div class="faq-question">
+                            <i class="fa-solid fa-circle-question"></i>
+                            一加社区对用户来说有哪些独特价值？
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p><strong>①</strong>官方直连渠道：一加社区是一加官方指定的核心用户交流平台，官方团队每日在线回复反馈。</p>
+                            <p><strong>②</strong>一手内测资源：社区设有「内测尝鲜」专区，可抢先申请体验新版 ColorOS 开发版。</p>
+                            <p><strong>③</strong>极客技术氛围：大量资深玩机用户分享刷机、Magisk 模块、内核调校等硬核内容。</p>
+                            <p><strong>④</strong>积分激励体系：发帖、回复、签到均可攒积分，在官方商城兑换一加品牌周边。</p>
+                            <p><strong>⑤</strong>线下活动优先权：新品 Pop-up 快闪、加油见面会名额优先通过社区渠道开放报名。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <i class="fa-solid fa-circle-question"></i>
+                            一加手机的三段式静音按键为何备受好评？
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p><strong>①</strong>盲操作效率高：不亮屏也能瞬间切换静音、震动与响铃，物理反馈直观且可靠。</p>
+                            <p><strong>②</strong>设计辨识度强：行业普遍取消按键的今天，这个设计已成为一加家族的标志性符号。</p>
+                            <p><strong>③</strong>耐用又实用：官方宣称经过高次数滑动测试，同时支持自定义功能映射。</p>
+                            <p><strong>④</strong>场景覆盖广：开会、观影、驾驶时无需掏出手机，拨动即可切换，仪式感与实用性兼具。</p>
+                            <p><strong>⑤</strong>社区多次呼吁保留：一加产品经理曾在社区征集意见时强调，该按键将继续在旗舰机上传承。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <i class="fa-solid fa-circle-question"></i>
+                            氢OS与ColorOS在系统体验上有何主要区别？
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p><strong>①</strong>设计取向：氢OS接近原生 Android 风格，ColorOS 更注重视效统一与功能集成。</p>
+                            <p><strong>②</strong>更新策略：氢OS如今已进入维护阶段，ColorOS 保持月度安全补丁和功能大版本迭代。</p>
+                            <p><strong>③</strong>预装与广告：氢OS预装极少，ColorOS 虽有推荐服务但可手动关闭，整体仍属清爽阵营。</p>
+                            <p><strong>④</strong>动画水平：ColorOS 在动态模糊、过渡动画和刷新率自适应上明显更精细、顺滑。</p>
+                            <p><strong>⑤</strong>可刷性：一加机型支持解锁 BL，社区中两种风格系统均可刷入，玩家可按偏好自由折腾。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <i class="fa-solid fa-circle-question"></i>
+                            一加社区积分有哪些值得关注的使用方式？
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p><strong>①</strong>周边商城兑换：一加手机壳、氮化镓充电器、经典编织数据线等均可通过积分直接兑换。</p>
+                            <p><strong>②</strong>新品优先购买权：高等级用户拥有 F 码与优先购资格，告别抢购焦虑。</p>
+                            <p><strong>③</strong>社区身份标识：可以用积分定制昵称颜色、专属章节徽章，让内容更有辨识度。</p>
+                            <p><strong>④</strong>每日抽奖玩法：通过签到获得的积分可参与每日转盘，抽取耳机、背包等实体好礼。</p>
+                            <p><strong>⑤</strong>进阶内容权限：部分付费课程、深度拆解报告要求达到一定积分等级后方可阅读。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <i class="fa-solid fa-circle-question"></i>
+                            一加数字系列与Ace系列定位有何本质不同？
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p><strong>①</strong>性能调校方向：数字系列强调均衡稳帧，Ace 系列偏向极限性能释放与游戏高帧稳定。</p>
+                            <p><strong>②</strong>影像系统配置：数字系列拥有哈苏联合调校与潜望长焦，Ace 系列则采用大底主摄但影像功能更精简。</p>
+                            <p><strong>③</strong>机身与屏幕：数字系列采用曲面屏和金属中框，Ace 系列多采用直屏与轻量化机身设计。</p>
+                            <p><strong>④</strong>系统维护周期：数字系列享受更长的 Android 大版本更新服务，Ace 系列也能获得稳定三年的系统支持。</p>
+                            <p><strong>⑤</strong>目标人群：数字系列面向摄影与商务用户，Ace 系列则吸引追求高性价比的游戏玩家。</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <i class="fa-solid fa-circle-question"></i>
+                            一加手机在海外市场的口碑是如何建立的？
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p><strong>①</strong>极客社区孵化：一加初代通过海外论坛开展邀请码售卖，营造出强烈稀缺感与极客圈层身份认同。</p>
+                            <p><strong>②</strong>接近原生的系统：海外版系统干净、谷歌服务完整、Bootloader 解锁相对便利，深受技术爱好者喜爱。</p>
+                            <p><strong>③</strong>全球频段覆盖多：一加旗舰机几乎覆盖全球主流 5G 频段，常旅客与跨国用户非常青睐。</p>
+                            <p><strong>④</strong>运营商渠道突破：一加曾进入 T-Mobile 等美国主流运营商门店，从线上极客品牌走向大众市场。</p>
+                            <p><strong>⑤</strong>性价比形象突出：与苹果三星旗舰相比，一加以较低价格提供顶级芯片和优秀做工，口碑稳步累积。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ============ 评论留言 ============ -->
+        <section id="section-comment" class="section comment-section" aria-label="评论留言">
+            <div class="container">
+                <h2 class="section-title">评论留言</h2>
+                <p class="section-subtitle">来自加油们的声音与实时讨论</p>
+                <div class="title-line"></div>
+                <div class="comment-wrapper">
+                    <div class="comment-form-card">
+                        <input type="text" placeholder="你的昵称" maxlength="16" aria-label="昵称">
+                        <textarea placeholder="写下你对一加社区、剧集与功能的看法与建议…" aria-label="留言内容"></textarea>
+                        <button class="submit-btn"><i class="fa-solid fa-arrow-up"></i> 发布留言</button>
+                    </div>
+                    <div class="comment-list" aria-label="历史评论列表">
+                        <!-- 评论卡片由 JS 动态注入，比静态更灵活 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- ============ 页脚 ============ -->
+    <footer class="site-footer">
+        <p class="copyright">© 2026 一加社区 OnePlus Community · 保留所有权利</p>
+        <p class="disclaimer">免责声明：本站为独立非官方用户讨论社区，所展示的商标及界面元素归属一加科技及其关联公司所有。本页面内容仅用于技术交流，不构成任何购买或消费建议。</p>
+    </footer>
+    <script>
+        /* ============ 加载动画 ============ */
+        document.addEventListener('DOMContentLoaded', function() {
+            document.body.classList.add('loaded');
+        });
+        /* ============ 滚动进度条 ============ */
+        window.addEventListener('scroll', function() {
+            var h = document.documentElement.scrollHeight - window.innerHeight;
+            var p = (window.scrollY / h) * 100;
+            document.getElementById('scrollProgress').style.width = p + '%';
+        });
+        /* ============ 粒子背景 ============ */
+        (function() {
+            var canvas = document.getElementById('particles');
+            if (!canvas) return;
+            var ctx = canvas.getContext('2d');
+            var particles = [];
+            var w, h;
+            function resize() {
+                w = canvas.offsetWidth;
+                h = canvas.offsetHeight;
+                canvas.width = w;
+                canvas.height = h;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+            for (var i = 0; i < 55; i++) {
+                particles.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    vx: (Math.random() - 0.5) * 0.6,
+                    vy: (Math.random() - 0.5) * 0.6,
+                    r: Math.random() * 2 + 0.8,
+                    a: Math.random() * Math.PI * 2
+                });
+            }
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                particles.forEach(function(p) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0) p.x = w;
+                    if (p.x > w) p.x = 0;
+                    if (p.y < 0) p.y = h;
+                    if (p.y > h) p.y = 0;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(255, 120, 60, 0.35)';
+                    ctx.fill();
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+        /* ============ FAQ 手风琴 ============ */
+        document.querySelectorAll('.faq-question').forEach(function(q) {
+            q.addEventListener('click', function() {
+                var item = this.parentElement;
+                var isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(function(i) {
+                    i.classList.remove('active');
+                });
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+        /* ============ 动态生成评论列表 ============ */
+        (function() {
+            var container = document.querySelector('.comment-list');
+            if (!container) return;
+            var users = [
+                '极客阿蓝', '柠檬微凉', '炸鸡配酱', '江南小笼包', 'Ace玩家', '哈苏快门手', '氢OS老粉', '板砖超人',
+                '夜猫子搞机', '青云志远', '翻滚的肉团', '数码大聪明', '一加六号钉子户', '草莓冰沙', '跑调歌神', '刷机不死',
+                '北巷南猫', '奶茶三分甜', '硅谷老张', '火星救援', '凌晨两点半', '橘里橘气', '螺丝刀师傅', '大嘴猴科技',
+                '木鱼敲代码', '防抖选手', '马里奥附体', '在下奇奇', '摸鱼事务所', '长安数码君', '不氪金玩家', '冷萃无糖',
+                '炸毛的猫', '雪顶咖啡', '旅途向北', '原装充电器', '蓝光滤镜', '芯片级玩家', '像素猎人', '有风的下午',
+                '深蓝同学', '胖虎说机', '皮卡皮卡', '硬核韭菜', '氧OS使者', '开箱即封', '海风轻抚', '热干面不加葱',
+                '旅行青蛙', '少年阿宾'
+            ];
+            var tags = ['热议', '理性', '热门', '观点', '精彩', '讨论', '催更', '好评'];
+            var tagIcons = {
+                '热议': 'fa-fire',
+                '理性': 'fa-scale-balanced',
+                '热门': 'fa-arrow-trend-up',
+                '观点': 'fa-lightbulb',
+                '精彩': 'fa-star',
+                '讨论': 'fa-comments',
+                '催更': 'fa-clock',
+                '好评': 'fa-heart'
+            };
+            var comments = [
+                '等了一周的ColorOS更新终于推送了，动画流畅度提升非常明显，续航也稳了不少。',
+                '社区里关于一加13T的爆料看得很过瘾，希望这次发布会价格能吃得住！',
+                '三段式静音键真的是用了就回不去的设计，开会拨一下超省心。',
+                '请问Ace 3V的屏幕是DC调光吗？看着护眼模式挺舒服的。',
+                '来社区两周，跟着教程学会了刷机，现在非常自由，感谢各位大佬无私分享！',
+                '这次冰川电池直接7000毫安，感觉一加要把中端机卷飞了。',
+                '我已经把氢OS的历史版本收藏了，希望以后还能刷回原生体验。',
+                '社区积分攒了半年终于换到充电器，物流很快，包装也很有质感。',
+                '建议官方把截屏后的编辑功能做得再丰富一些，参考一下隔壁的标注工具。',
+                '一加Ace 3V日常使用挺满意的，性能对得起价格，但不推荐重度游戏党上低配。',
+                '什么时候能开放更多老机型的Android 16升级？我们的8T还在战斗！',
+                '看到社区有人发哈苏随手拍，感觉一加影像越来越有味道了。',
+                '刚入手一加13，这手感太惊艳了，推荐线下体验后再下单。',
+                '刷了第三方内核之后，续航提升显著，不过动手能力弱的千万别瞎搞。',
+                '希望官方能出一个视频功能模块，方便上传开箱和教程内容。',
+                '评论里有说系统广告的，其实大部分都能一键关掉，不会太影响体验。',
+                '一加社区的氛围比很多数码论坛都要好，提问都有人认真回答。',
+                '我在海外留学，一加的手机频段全，系统更新也及时，同学里好几个人被我安利了。',
+                '希望折叠屏早点出，蹲一个能和 Find N 系列掰手腕的产品。',
+                '那个开箱视频拍得太精致了，看完马上下单了Ace 3V。',
+                '平时只看帖不发言，但今天必须点赞，社区攻略帮我救回了变砖的9R。',
+                '一加新品发布会的直播弹幕太欢乐了，一群老加油集体玩梗。',
+                '系统推送速度真的要看机型，旗舰机确实快，中端机还得再等等。',
+                '打卡第30天，积分终于破千，继续加油攒周边。',
+                '客服在社区回帖的速度比在线聊天还快，这个必须好评！',
+                '希望Buds Pro 3能加入无损音频传输，最好能免费给老用户升级算法。',
+                '用一加拍了很多城市夜景，哈苏色彩非常得我心，样张已发摄影专区。',
+                '社区里的“元老”们太热情了，新人报到帖都收到了几十条欢迎。',
+                '这周刚刷了ColorOS 15.1，小窗和侧边栏比以前顺手多了。',
+                '为了抽签资格回答了好多问题，奖品虽小，参与感满分。',
+                '一加12S用户表示羡慕13T的镜头，等今年换机了。',
+                '吐槽一下：手机壳能多出点纯色款吗？现在花里胡哨的太多了。',
+                '希望更新的说明文档能带上刷机回退教程，遇到bug也不会太慌。',
+                '看完了评测，感觉Ace系列真的太适合学生党了，性价比超高。',
+                '社区签到提醒太贴心了，一天不落连续签了大半年。',
+                '其实一加手机防水一直做得不错，但官方从来没大张旗鼓地宣传。',
+                '求推荐一款适合一加13的磁吸散热背夹，最好能带上耳机口。',
+                '原本担心网上说的系统bug，用了两周还没遇到过，应该是修复好了。',
+                '刚抢到F码，特意来评论区还愿，等新机到了发开箱贴。',
+                '摄影教程真的有用，周末去老街拍了一组，朋友都问是不是相机拍的。',
+                '社区广告极少，阅读体验很舒服，这是我最留恋的地方。',
+                '期待一加平板能早日推出，打造完整生态，那就不用换别的品牌了。',
+                '听说新手柄配件要发布了，社区里有人有消息吗？',
+                '今天去售后贴膜，服务小哥认得我是社区活跃用户，还多送了个保护壳。',
+                '一个老外的测评视频转过来，字幕做得太用心了，赞一个。',
+                '每次系统更新完都能在社区看到准确的三方反馈，比官方公告还全面。',
+                '不知道折叠屏能不能保留三段式按键，如果能的话直接冲首发。',
+                '论坛里有人发关于“DC调光”的技术帖，受益匪浅。',
+                '希望一加能把大电池和轻薄手感一起做好，目前看冰川电池很有戏。',
+                '催更一加社区APP的深色模式，夜间看帖太亮了！',
+                '刚看完新一期的系统问答视频，解答了我好多关于5G省电的疑问。'
+            ];
+            // 生成随机时间（2026-04-30 至 2026-03-20 左右，共50条按降序手工构造）
+            var timeDir = [
+                '2026-04-30 16:42', '2026-04-30 15:18', '2026-04-30 13:55', '2026-04-30 11:02',
+                '2026-04-30 09:47', '2026-04-29 21:30', '2026-04-29 18:24', '2026-04-29 12:12',
+                '2026-04-28 22:08', '2026-04-28 17:45', '2026-04-28 10:33', '2026-04-27 23:19',
+                '2026-04-27 20:01', '2026-04-27 14:26', '2026-04-26 18:44', '2026-04-26 09:36',
+                '2026-04-25 21:15', '2026-04-25 16:08', '2026-04-25 11:53', '2026-04-24 22:41',
+                '2026-04-24 15:27', '2026-04-24 08:59', '2026-04-23 23:03', '2026-04-23 12:37',
+                '2026-04-22 19:56', '2026-04-22 09:22', '2026-04-21 22:47', '2026-04-21 13:04',
+                '2026-04-20 20:34', '2026-04-20 10:19', '2026-04-19 18:52', '2026-04-19 08:41',
+                '2026-04-18 20:25', '2026-04-18 12:58', '2026-04-17 22:31', '2026-04-17 14:47',
+                '2026-04-16 21:16', '2026-04-16 08:33', '2026-04-15 20:07', '2026-04-15 11:23',
+                '2026-04-14 18:39', '2026-04-14 09:14', '2026-04-13 22:02', '2026-04-13 15:36',
+                '2026-04-12 17:28', '2026-04-12 10:05', '2026-04-11 21:42', '2026-04-11 08:17',
+                '2026-04-10 19:05', '2026-04-10 13:22'
+            ];
+            var html = '';
+            for (var i = 0; i < 50; i++) {
+                var user = users[i % users.length];
+                var tag = tags[Math.floor(Math.random() * tags.length)];
+                var icon = tagIcons[tag] || 'fa-tag';
+                var text = comments[i % comments.length];
+                var time = timeDir[i];
+                var like = Math.floor(Math.random() * 999);
+                var reply = Math.floor(Math.random() * 50);
+                var avatarColor = 'hsl(' + (i * 37 % 360) + ', 35%, 30%)';
+                html += '<div class="comment-card">';
+                html += '  <div class="comment-user">';
+                html += '    <img src="data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 32 32\'><rect width=\'32\' height=\'32\' rx=\'16\' fill=\'%23' + (avatarColor.match(/\d+/g) || []).join('') + '\'/></svg>" alt="' + user + ' 的头像">';
+                html += '    <span class="nickname">' + user + '</span>';
+                html += '    <span class="time">' + time + '</span>';
+                html += '  </div>';
+                html += '  <span class="comment-tag"><i class="fa-solid ' + icon + '"></i> ' + tag + '</span>';
+                html += '  <p class="comment-text">' + text + '</p>';
+                html += '  <div class="comment-actions">';
+                html += '    <span><i class="fa-regular fa-thumbs-up"></i> ' + like + '</span>';
+                html += '    <span><i class="fa-regular fa-comment"></i> ' + reply + '</span>';
+                html += '  </div>';
+                html += '</div>';
+            }
+            html += '<div class="comment-loadmore"><i class="fa-solid fa-angle-down"></i> 向下滑动查看更多留言</div>';
+            container.innerHTML = html;
+        })();
+    </script>
+    <!-- ============ 结构化数据 JSON-LD ============ -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [{
+                "@type": "Question",
+                "name": "一加社区对用户来说有哪些独特价值？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "①官方直连渠道：一加社区是一加官方指定的核心用户交流平台，官方团队每日在线回复反馈。②一手内测资源：社区设有「内测尝鲜」专区，可抢先申请体验新版 ColorOS 开发版。③极客技术氛围：大量资深玩机用户分享刷机、Magisk 模块、内核调校等硬核内容。④积分激励体系：发帖、回复、签到均可攒积分，在官方商城兑换一加品牌周边。⑤线下活动优先权：新品 Pop-up 快闪、加油见面会名额优先通过社区渠道开放报名。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "一加手机的三段式静音按键为何备受好评？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "①盲操作效率高：不亮屏也能瞬间切换静音、震动与响铃，物理反馈直观且可靠。②设计辨识度强：行业普遍取消按键的今天，这个设计已成为一加家族的标志性符号。③耐用又实用：官方宣称经过高次数滑动测试，同时支持自定义功能映射。④场景覆盖广：开会、观影、驾驶时无需掏出手机，拨动即可切换，仪式感与实用性兼具。⑤社区多次呼吁保留：一加产品经理曾在社区征集意见时强调，该按键将继续在旗舰机上传承。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "氢OS与ColorOS在系统体验上有何主要区别？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "①设计取向：氢OS接近原生 Android 风格，ColorOS 更注重视效统一与功能集成。②更新策略：氢OS如今已进入维护阶段，ColorOS 保持月度安全补丁和功能大版本迭代。③预装与广告：氢OS预装极少，ColorOS 虽有推荐服务但可手动关闭，整体仍属清爽阵营。④动画水平：ColorOS 在动态模糊、过渡动画和刷新率自适应上明显更精细、顺滑。⑤可刷性：一加机型支持解锁 BL，社区中两种风格系统均可刷入，玩家可按偏好自由折腾。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "一加社区积分有哪些值得关注的使用方式？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "①周边商城兑换：一加手机壳、氮化镓充电器、经典编织数据线等均可通过积分直接兑换。②新品优先购买权：高等级用户拥有 F 码与优先购资格，告别抢购焦虑。③社区身份标识：可以用积分定制昵称颜色、专属章节徽章，让内容更有辨识度。④每日抽奖玩法：通过签到获得的积分可参与每日转盘，抽取耳机、背包等实体好礼。⑤进阶内容权限：部分付费课程、深度拆解报告要求达到一定积分等级后方可阅读。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "一加数字系列与Ace系列定位有何本质不同？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "①性能调校方向：数字系列强调均衡稳帧，Ace 系列偏向极限性能释放与游戏高帧稳定。②影像系统配置：数字系列拥有哈苏联合调校与潜望长焦，Ace 系列则采用大底主摄但影像功能更精简。③机身与屏幕：数字系列采用曲面屏和金属中框，Ace 系列多采用直屏与轻量化机身设计。④系统维护周期：数字系列享受更长的 Android 大版本更新服务，Ace 系列也能获得稳定三年的系统支持。⑤目标人群：数字系列面向摄影与商务用户，Ace 系列则吸引追求高性价比的游戏玩家。"
+                }
+            }, {
+                "@type": "Question",
+                "name": "一加手机在海外市场的口碑是如何建立的？",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "①极客社区孵化：一加初代通过海外论坛开展邀请码售卖，营造出强烈稀缺感与极客圈层身份认同。②接近原生的系统：海外版系统干净、谷歌服务完整、Bootloader 解锁相对便利，深受技术爱好者喜爱。③全球频段覆盖多：一加旗舰机几乎覆盖全球主流 5G 频段，常旅客与跨国用户非常青睐。④运营商渠道突破：一加曾进入 T-Mobile 等美国主流运营商门店，从线上极客品牌走向大众市场。⑤性价比形象突出：与苹果三星旗舰相比，一加以较低价格提供顶级芯片和优秀做工，口碑稳步累积。"
+                }
+            }]
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            "name": "一加13T首发上手：轻薄性能怪兽实测",
+            "description": "全新骁龙旗舰平台搭配冰川电池，实际游戏帧率与温度控制表现究竟如何。",
+            "thumbnailUrl": "https://s.chargingplus.com/images/oneplus-13t-thumb.webp",
+            "uploadDate": "2026-04-20T10:00:00+08:00"
+        }, {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            "name": "氢OS vs ColorOS：老加油怎么选？",
+            "description": "动画流畅度、预装应用、广告数量与更新速度全面对比，两代系统一次讲透。",
+            "thumbnailUrl": "https://s.chargingplus.com/images/coloros-h2os-thumb.webp",
+            "uploadDate": "2026-04-12T10:00:00+08:00"
+        }, {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            "name": "一加Ace 3V 开箱：中端机皇质感越级",
+            "description": "直屏设计、玻璃后盖与细节做工逐一品鉴，看看性价比到底有多能打。",
+            "thumbnailUrl": "https://s.chargingplus.com/images/ace3v-unbox-thumb.webp",
+            "uploadDate": "2026-04-05T10:00:00+08:00"
+        }, {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            "name": "一加手机专业模式摄影全技巧",
+            "description": "从曝光补偿到 RAW 格式调色，用一加哈苏系统拍出电影感街拍大片。",
+            "thumbnailUrl": "https://s.chargingplus.com/images/oneplus-photo-thumb.webp",
+            "uploadDate": "2026-03-28T10:00:00+08:00"
+        }, {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            "name": "一加Buds Pro 2 降噪深度测评",
+            "description": "地铁通勤、办公室等场景降噪效果对比，音质与佩戴舒适度真实体验。",
+            "thumbnailUrl": "https://s.chargingplus.com/images/budspro2-review-thumb.webp",
+            "uploadDate": "2026-03-20T10:00:00+08:00"
+        }, {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            "name": "一加官方售后换电池全记录",
+            "description": "提前预约、到店检测、更换电池到防水测试的完整流程分享，给准备维修的你参考。",
+            "thumbnailUrl": "https://s.chargingplus.com/images/oneplus-battery-thumb.webp",
+            "uploadDate": "2026-03-15T10:00:00+08:00"
+        }
+    </script>
+    <script type="application/ld+json">
+        [{
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": "一加13T发布会确认 4月24日与哈苏影像技术沟通会连开",
+            "description": "一加官方今日宣布，数字系列新机一加13T将于下月正式发布，届时有望同步展示新一代哈苏影像方案。",
+            "datePublished": "2026-04-28T10:00:00+08:00"
+        }, {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": "一加Ace 3V获推ColorOS 15.1正式版更新",
+            "description": "本次更新新增出行助手、增强计算中枢，同时优化了游戏稳帧与夜拍降噪表现，体验明显提升。",
+            "datePublished": "2026-04-25T10:00:00+08:00"
+        }, {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": "一加与宁德时代联合打造冰川电池 主打轻薄长续航",
+            "description": "双方宣布联合研发新一代硅碳负极电池，预计可在大幅缩减体积的前提下，使电量突破 7000mAh。",
+            "datePublished": "2026-04-18T10:00:00+08:00"
+        }, {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": "一加折叠屏新机已进入试产阶段 预计下半年登场",
+            "description": "供应链消息透露，一加首款折叠屏将采用超薄水折痕方案，并配备潜望长焦镜头，定位全能旗舰。",
+            "datePublished": "2026-04-10T10:00:00+08:00"
+        }, {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": "一加社区五周年庆典福利上线 积分商城限时五折",
+            "description": "为庆祝社区创建五周年，官方上线专属铭牌、限定徽章与多款周边秒杀活动，老用户另享额外积分回馈。",
+            "datePublished": "2026-03-28T10:00:00+08:00"
+        }, {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": "一加13T相机模组曝光 采用索尼全新一英寸大底传感器",
+            "description": "知名爆料人数码闲聊站晒出疑似一加13T保护壳照片，圆形相机 Deco 内包含三摄方案，主摄底超大。",
+            "datePublished": "2026-03-15T10:00:00+08:00"
+        }]
+    </script>
+</body>
+</html>
